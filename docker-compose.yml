@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx-1
+    restart: always
+    ports:
+      - "80:80"
+    networks:
+      - red-microservicios
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres-1
+    restart: always
+    environment:
+      POSTGRES_DB: microservicios_db
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: Admin123!
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - red-microservicios
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis-cache-1
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - red-microservicios
+
+volumes:
+  postgres-data:
+  redis-data:
+
+networks:
+  red-microservicios:
+    driver: bridge
+
